@@ -1,5 +1,5 @@
 /**
- * Next.js middleware: gate every page request behind a session cookie.
+ * Next.js proxy (Next 16 에서 middleware 이름이 proxy 로 바뀜): gate every page request behind a session cookie.
  *
  * Cookie presence is a UX-only check — the actual JWT signature is verified
  * by the FastAPI backend on each /api/v1/* request. Spoofed cookies still
@@ -11,7 +11,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 const COOKIE_NAME = "qlib_session";
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   // Public paths — login itself plus Next.js asset routes.

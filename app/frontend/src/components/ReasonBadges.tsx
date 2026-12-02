@@ -1,5 +1,6 @@
 "use client";
 
+import type { JSX } from "react";
 import { SignalReasons } from "@/lib/api";
 
 export function Badge({ label, tone }: { label: string; tone: "up" | "down" | "flat" }) {
